@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NITJ Clubs & Societies</title>
+
+  <!-- Google Font -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      --bg-main: #020617;
+      --bg-elevated: #020617;
+      --accent-tech: #06b6d4;
+      --accent-cultural: #f97316;
+      --accent-social: #22c55e;
+      --accent-soft: #6366f1;
+      --text-main: #e5e7eb;
+      --text-muted: #9ca3af;
+      --border-subtle: rgba(148, 163, 184, 0.28);
+    }
+
+    * {
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      background: radial-gradient(circle at top, #020617 0%, #000 55%, #020617 100%);
+      color: var(--text-main);
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* NAVBAR */
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(2, 6, 23, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 0.6rem 1.4rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.7);
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .logo-circle {
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      border: 2px solid var(--accent-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      color: var(--accent-soft);
+    }
+
+    .nav-title {
+      font-weight: 600;
+      letter-spacing: 1px;
+      font-size: 1rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1rem;
+      font-size: 0.9rem;
+    }
+
+    .nav-links a {
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      color: var(--text-muted);
+      transition: 0.25s ease;
+    }
+
+    .nav-links a:hover {
+      color: #0b1120;
+      background: linear-gradient(135deg, var(--accent-soft), var(--accent-tech));
+      box-shadow: 0 0 14px rgba(129, 140, 248, 0.7);
+    }
+
+    /* HERO */
+
+    header {
+      position: relative;
+      padding: 3.2rem 1.4rem 2.8rem;
+      text-align: center;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    header::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at top left, rgba(56, 189, 248, 0.18), transparent 60%),
+        radial-gradient(circle at top right, rgba(249, 115, 22, 0.18), transparent 60%);
+      opacity: 0.9;
+      pointer-events: none;
+    }
+
+    header::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(
+        120deg,
+        rgba(148, 163, 184, 0.08) 1px,
+        transparent 1px
+      );
+      background-size: 20px 20px;
+      opacity: 0.4;
+      pointer-events: none;
+      mix-blend-mode: soft-light;
+    }
+
+    .hero-inner {
+      position: relative;
+      max-width: 1100px;
+      margin: 0 auto;
+      z-index: 1;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.2rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-bottom: 0.8rem;
+      background: rgba(15, 23, 42, 0.8);
+    }
+
+    .hero-badge span.dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--accent-tech);
+      box-shadow: 0 0 8px rgba(56, 189, 248, 0.8);
+    }
+
+    .hero-title {
+      font-size: clamp(2.2rem, 6vw, 3.1rem);
+      margin: 0;
+      font-weight: 700;
+    }
+
+    .hero-title span {
+      background: linear-gradient(135deg, var(--accent-tech), var(--accent-soft));
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero-subtitle {
+      margin-top: 0.7rem;
+      font-size: 0.98rem;
+      color: var(--text-muted);
+      max-width: 650px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .hero-cta {
+      margin-top: 1.6rem;
+      display: flex;
+      gap: 0.9rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary,
+    .btn-ghost {
+      padding: 0.7rem 1.4rem;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      background: rgba(15, 23, 42, 0.96);
+      color: var(--text-main);
+      cursor: pointer;
+      transition: 0.25s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-soft), var(--accent-tech));
+      color: #020617;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.9);
+      border-color: transparent;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 35px rgba(15, 23, 42, 0.95);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(15, 23, 42, 0.8);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 1);
+    }
+
+    /* MAIN LAYOUT */
+
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 1.4rem 2.5rem;
+    }
+
+    section {
+      margin: 2.3rem 0;
+      padding: 1.7rem 1.3rem;
+      border-radius: 18px;
+      background: radial-gradient(circle at top, #020617, #020617 70%, #000 100%);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.85);
+      border: 1px solid var(--border-subtle);
+      position: relative;
+      overflow: hidden;
+      opacity: 0;
+      transform: translateY(40px);
+      transition: 0.35s ease;
+    }
+
+    section::before {
+      content: "";
+      position: absolute;
+      inset: -20%;
+      background:
+        radial-gradient(circle at 0% 0%, rgba(56, 189, 248, 0.12) 0, transparent 55%),
+        radial-gradient(circle at 100% 100%, rgba(249, 115, 22, 0.08) 0, transparent 60%);
+      opacity: 0.7;
+      pointer-events: none;
+    }
+
+    section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    section h2 {
+      margin: 0 0 0.6rem;
+      padding-left: 10px;
+      border-left: 4px solid var(--accent-soft);
+      font-size: 1.3rem;
+    }
+
+    section h2 + p {
+      margin: 0 0 1rem;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      max-width: 650px;
+    }
+
+    /* FILTER + SEARCH */
+
+    .controls {
+      margin-top: 0.7rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .filter-btn {
+      padding: 0.3rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      background: rgba(15, 23, 42, 0.95);
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .filter-btn.active {
+      color: #020617;
+      background: linear-gradient(135deg, var(--accent-tech), var(--accent-soft));
+      border-color: transparent;
+      box-shadow: 0 0 16px rgba(56, 189, 248, 0.8);
+    }
+
+    .search-box {
+      margin-left: auto;
+      min-width: 200px;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.6);
+    }
+
+    .search-box input {
+      border: none;
+      outline: none;
+      background: transparent;
+      color: var(--text-main);
+      font-size: 0.85rem;
+      width: 100%;
+      font-family: inherit;
+    }
+
+    .search-box span {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* GRID + CARDS */
+
+    .clubs-grid {
+      margin-top: 1.4rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.2rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .club-card {
+      background: rgba(15, 23, 42, 0.97);
+      border-radius: 16px;
+      padding: 1rem;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.9);
+      border-left: 4px solid var(--accent-soft);
+      border-top: 1px solid rgba(148, 163, 184, 0.3);
+      border-right: 1px solid rgba(15, 23, 42, 0.8);
+      border-bottom: 1px solid rgba(15, 23, 42, 0.8);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      transition: 0.22s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .club-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top left, rgba(148, 163, 184, 0.18), transparent 55%);
+      opacity: 0;
+      pointer-events: none;
+      transition: 0.25s ease;
+    }
+
+    .club-card:hover::after {
+      opacity: 1;
+    }
+
+    .club-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 1);
+    }
+
+    .club-name {
+      font-weight: 600;
+      font-size: 1rem;
+    }
+
+    .club-category {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+    }
+
+    .club-description {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+    }
+
+    .club-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-top: 0.3rem;
+    }
+
+    .tag {
+      font-size: 0.7rem;
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      background: rgba(15, 23, 42, 0.9);
+      color: var(--text-main);
+    }
+
+    .club-footer {
+      margin-top: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 0.5rem;
+    }
+
+    .club-foot-pill {
+      padding: 2px 7px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+    }
+
+    /* CATEGORY COLORS */
+
+    .club-card[data-category="Tech"] {
+      border-left-color: var(--accent-tech);
+    }
+
+    .club-card[data-category="Cultural"] {
+      border-left-color: var(--accent-cultural);
+    }
+
+    .club-card[data-category="Social & Service"] {
+      border-left-color: var(--accent-social);
+    }
+
+    /* CATEGORY SECTIONS BELOW */
+
+    .category-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 0.8rem;
+      margin-top: 1rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .category-chip {
+      padding: 0.7rem 0.9rem;
+      border-radius: 14px;
+      background: rgba(15, 23, 42, 0.96);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      font-size: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .category-chip span.title {
+      font-weight: 500;
+    }
+
+    .category-chip span.desc {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* MODAL */
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.86);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 1rem;
+    }
+
+    .modal {
+      max-width: 500px;
+      width: 100%;
+      background: #020617;
+      border-radius: 18px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 1);
+      border: 1px solid var(--border-subtle);
+      padding: 1.4rem 1.4rem 1.2rem;
+      position: relative;
+    }
+
+    .modal h3 {
+      margin: 0;
+      font-size: 1.15rem;
+    }
+
+    .modal .modal-category {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 0.1rem;
+    }
+
+    .modal p {
+      margin-top: 0.8rem;
+      font-size: 0.9rem;
+      color: var(--text-main);
+    }
+
+    .modal-tags {
+      margin-top: 0.8rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 8px;
+      right: 12px;
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 1.2rem;
+      padding: 0;
+    }
+
+    .modal-extra {
+      margin-top: 0.9rem;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 768px) {
+      nav {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+      }
+
+      .nav-links {
+        flex-wrap: wrap;
+        justify-content: flex-start;
+      }
+
+      header {
+        padding-top: 2.3rem;
+      }
+
+      section {
+        margin: 1.6rem 0;
+        padding: 1.4rem 1rem;
+      }
+
+      .controls {
+        align-items: flex-start;
+      }
+
+      .search-box {
+        margin-left: 0;
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- NAVBAR -->
+  <nav>
+    <div class="nav-left">
+      <div class="logo-circle">NITJ</div>
+      <div class="nav-title">Clubs & Societies Hub</div>
+    </div>
+    <div class="nav-links">
+      <a href="#all-clubs">All Clubs</a>
+      <a href="#categories">Domains</a>
+      <a href="#why-join">Why Join</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header>
+    <div class="hero-inner">
+      <div class="hero-badge">
+        <span class="dot"></span>
+        <span>NIT Jalandhar • Student Clubs • Tech + Cultural + Social</span>
+      </div>
+      <h1 class="hero-title">
+        Explore <span>Clubs & Societies</span> at NITJ
+      </h1>
+      <p class="hero-subtitle">
+        From hardcore coding and robotics to dance, drama, music, social work and national service —
+        NITJ clubs give you a space to learn, build, perform and grow beyond classrooms.
+      </p>
+      <div class="hero-cta">
+        <a href="#all-clubs"><button class="btn-primary">Browse All Clubs</button></a>
+        <a href="#why-join"><button class="btn-ghost">Why Join a Club?</button></a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ALL CLUBS -->
+    <section id="all-clubs">
+      <h2>All Clubs</h2>
+      <p>Filter by domain or search by name to quickly find the club that matches your interests.</p>
+
+      <div class="controls">
+        <div class="filter-group">
+          <button class="filter-btn active" data-filter="All">All</button>
+          <button class="filter-btn" data-filter="Tech">Tech</button>
+          <button class="filter-btn" data-filter="Cultural">Cultural</button>
+          <button class="filter-btn" data-filter="Social & Service">Social & Service</button>
+        </div>
+
+        <div class="search-box">
+          <span>🔍</span>
+          <input type="text" id="searchInput" placeholder="Search clubs (e.g. robotics, dance, AI)" />
+        </div>
+      </div>
+
+      <div class="clubs-grid" id="clubsGrid">
+        <!-- JS will inject cards here -->
+      </div>
+    </section>
+
+    <!-- DOMAINS / CATEGORIES SUMMARY -->
+    <section id="categories">
+      <h2>Domains & Types of Clubs</h2>
+      <p>
+        NITJ student life spreads across multiple domains — from building production-grade tech to
+        performing arts and large-scale social initiatives.
+      </p>
+
+      <div class="category-list">
+        <div class="category-chip">
+          <span class="title">Tech & Innovation</span>
+          <span class="desc">
+            Coding, UI/UX, CP, DevOps, Web & App development, robotics, AI/ML, quantum tech,
+            cybersecurity, and more.
+          </span>
+        </div>
+        <div class="category-chip">
+          <span class="title">Cultural & Creative</span>
+          <span class="desc">
+            Dance crews, singing, drama, debate, photography, and clubs that showcase talent and
+            celebrate culture.
+          </span>
+        </div>
+        <div class="category-chip">
+          <span class="title">Social, Service & Discipline</span>
+          <span class="desc">
+            Social welfare, rural outreach, environment & sustainability, national service and
+            leadership through NCC, NSS and more.
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHY JOIN -->
+    <section id="why-join">
+      <h2>Why Join a Club?</h2>
+      <p>
+        Clubs are where you actually apply what you learn, meet people who think like you, and build
+        experiences that stay on your resume and in your memories.
+      </p>
+
+      <div class="category-list">
+        <div class="category-chip">
+          <span class="title">Real Projects & Events</span>
+          <span class="desc">
+            Hackathons, fests, competitions, college websites, workshops — your ideas don’t stay on
+            paper, they go live.
+          </span>
+        </div>
+        <div class="category-chip">
+          <span class="title">Teamwork & Leadership</span>
+          <span class="desc">
+            Learn how to work in teams, manage events, take responsibility, and lead juniors — skills
+            every company looks for.
+          </span>
+        </div>
+        <div class="category-chip">
+          <span class="title">Network & Opportunities</span>
+          <span class="desc">
+            Seniors, alumni, mentors, speakers — clubs connect you to people who can refer, guide
+            and push you ahead.
+          </span>
+        </div>
+        <div class="category-chip">
+          <span class="title">Balance & Fun</span>
+          <span class="desc">
+            Dance, sing, act, click photos, help people, march with NCC — clubs keep your college
+            life more than just exams.
+          </span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL -->
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal" id="clubModal">
+      <button class="modal-close" id="modalClose">&times;</button>
+      <h3 id="modalTitle"></h3>
+      <div class="modal-category" id="modalCategory"></div>
+      <p id="modalDescription"></p>
+      <div class="modal-tags" id="modalTags"></div>
+      <div class="modal-extra" id="modalExtra"></div>
+    </div>
+  </div>
+
+  <script>
+    // ==== DATA: All Clubs ======================================
+    const clubs = [
+      // TECH CLUBS
+      {
+        name: "GDSC NITJ (Google Developer Student Club)",
+        shortCode: "GDSC",
+        category: "Tech",
+        description:
+          "Developer community on campus focused on coding, UI/UX, Competitive Programming, DevOps, Web and App development.",
+        tags: ["Coding", "UI/UX", "CP", "DevOps", "Web Dev", "App Dev", "Hackathons"],
+        extra:
+          "Perfect if you want to get into tech stacks used in the industry and explore Google technologies with peers.",
+      },
+      {
+        name: "Quant Apogee",
+        shortCode: "Quant Apogee",
+        category: "Tech",
+        description:
+          "Space, astronomy and astrophysics oriented club. For students curious about cosmos, rockets and space tech.",
+        tags: ["Space", "Astronomy", "Astrophysics", "Astro-Tech"],
+        extra:
+          "Great place if you love stars, rockets and want to mix engineering with curiosity about the universe.",
+      },
+      {
+        name: "XCEED",
+        shortCode: "XCEED",
+        category: "Tech",
+        description:
+          "Student team behind tech solutions like the college timetable site and other useful tools for campus.",
+        tags: ["Web Dev", "Automation", "Timetable Site", "Tools"],
+        extra:
+          "Focuses on building real tools that students actually use day-to-day inside college.",
+      },
+      {
+        name: "QManta",
+        shortCode: "QManta",
+        category: "Tech",
+        description:
+          "Quantum technology and computing oriented club. For students exploring qubits, gates, and futuristic computing models.",
+        tags: ["Quantum Tech", "Qubits", "Research", "Advanced CS"],
+        extra:
+          "Good for people who want to explore bleeding-edge topics beyond normal CS and ECE curriculum.",
+      },
+      {
+        name: "RTist Robotics Club",
+        shortCode: "RTist",
+        category: "Tech",
+        description:
+          "Robotics-focused club working on bots, automation, hardware builds and interdisciplinary projects.",
+        tags: ["Robotics", "Embedded", "Hardware", "Mechatronics"],
+        extra:
+          "From line-followers to advanced bots, this is where you build things that move and react.",
+      },
+      {
+        name: "AiBImatic",
+        shortCode: "AiBImatic",
+        category: "Tech",
+        description:
+          "AI/ML and chatbot-focused club. Ideal for students interested in machine learning pipelines and intelligent apps.",
+        tags: ["AI", "Machine Learning", "Chatbots", "Python"],
+        extra:
+          "If terms like models, datasets and training don’t scare you, this club will feel like home.",
+      },
+      {
+        name: "The Cybernauts Society",
+        shortCode: "Cybernauts",
+        category: "Tech",
+        description:
+          "Cybersecurity and general tech club exploring security, networks, ethical hacking and tech awareness.",
+        tags: ["Cybersecurity", "Networks", "Ethical Hacking", "Tech Talks"],
+        extra:
+          "Amazing for students who care about secure systems, CTFs and defense against cyber attacks.",
+      },
+
+      // CULTURAL / CREATIVE
+      {
+        name: "Octaves",
+        shortCode: "Octaves",
+        category: "Cultural",
+        description:
+          "Official singing and music club. For people who love vocals, instruments and performing on stage.",
+        tags: ["Singing", "Music", "Band", "Performances"],
+        extra:
+          "Expect jam sessions, performances for fests, and events that make the campus sound alive.",
+      },
+      {
+        name: "SI Crew",
+        shortCode: "SI Crew",
+        category: "Cultural",
+        description:
+          "Dance club specialising in modern, western and fusion styles, performances and choreographies.",
+        tags: ["Dance", "Hip-hop", "Choreo", "Stage"],
+        extra:
+          "Perfect if you love learning choreography, performing at events and representing NITJ at fests.",
+      },
+      {
+        name: "Criminals",
+        shortCode: "Criminal",
+        category: "Cultural",
+        description:
+          "Another popular dance crew known for high-energy performances, stage presence and team routines.",
+        tags: ["Dance", "Crew", "Competitions"],
+        extra: "Great for people who love competitive dance battles and high-energy routines.",
+      },
+      {
+        name: "Netra Club",
+        shortCode: "Netra",
+        category: "Cultural",
+        description:
+          "Photography and visual storytelling club. Captures college events, candid campus life and creative shoots.",
+        tags: ["Photography", "Editing", "Cinematography"],
+        extra:
+          "Cool place to grow your camera skills and build a portfolio while documenting campus moments.",
+      },
+      {
+        name: "LADC (Debate Club)",
+        shortCode: "LADC",
+        category: "Cultural",
+        description:
+          "Debate and public speaking club where students discuss ideas, improve communication and participate in competitions.",
+        tags: ["Debate", "Public Speaking", "MUN", "Logic"],
+        extra:
+          "If you like arguing (with logic), this is where you refine it into a skill.",
+      },
+      {
+        name: "Bawre Club",
+        shortCode: "Bawre",
+        category: "Cultural",
+        description:
+          "Dramatics and theatre club. Known for stage plays, skits and emotional storytelling.",
+        tags: ["Drama", "Theatre", "Acting"],
+        extra:
+          "Perfect for people who love stage, expressions and storytelling in front of a live audience.",
+      },
+      {
+        name: "Bhangra Club",
+        shortCode: "Bhangra",
+        category: "Cultural",
+        description:
+          "Club representing Punjabi folk culture through traditional Bhangra performances.",
+        tags: ["Bhangra", "Folk", "Punjabi Culture"],
+        extra:
+          "High energy, high spirit — usually the show-stopper at cultural nights and fests.",
+      },
+
+      // SOCIAL / SERVICE / DISCIPLINE
+      {
+        name: "SWRAC (Social Welfare Rural Activity Club)",
+        shortCode: "SWRAC",
+        category: "Social & Service",
+        description:
+          "Club dedicated to rural outreach, welfare drives and social impact activities beyond campus.",
+        tags: ["Social Work", "Rural Outreach", "Welfare"],
+        extra:
+          "Join if you want your work to positively impact people outside the college boundary.",
+      },
+      {
+        name: "NSS (National Service Scheme)",
+        shortCode: "NSS",
+        category: "Social & Service",
+        description:
+          "National-level service scheme for volunteering, environment activities and community service.",
+        tags: ["Volunteering", "Environment", "Community"],
+        extra:
+          "Great mix of discipline, community work and building a service-oriented mindset.",
+      },
+      {
+        name: "Prayas",
+        shortCode: "Prayas",
+        category: "Social & Service",
+        description:
+          "Club focused on helping needy people by providing support, funds and resources.",
+        tags: ["Fundraising", "Social Help", "Support"],
+        extra:
+          "If you want to directly help people in need, this club converts effort into impact.",
+      },
+      {
+        name: "BIS Club",
+        shortCode: "BIS",
+        category: "Social & Service",
+        description:
+          "Club that spreads awareness about government safety standards and BIS norms among students.",
+        tags: ["Safety Standards", "Awareness", "Policy"],
+        extra:
+          "For students interested in standards, regulations and how safety is maintained in products & systems.",
+      },
+      {
+        name: "NCC (National Cadet Corps)",
+        shortCode: "NCC",
+        category: "Social & Service",
+        description:
+          "National Cadet Corps unit — builds discipline, leadership and fitness through drills, camps and training.",
+        tags: ["Discipline", "Leadership", "Camps", "Parade"],
+        extra:
+          "Perfect if you’re serious about discipline, patriotism and developing a strong personality.",
+      },
+    ];
+
+    // ==== RENDERING ===========================================
+    const clubsGrid = document.getElementById("clubsGrid");
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    const searchInput = document.getElementById("searchInput");
+
+    function renderClubs(filterCategory = "All", searchTerm = "") {
+      clubsGrid.innerHTML = "";
+
+      const term = searchTerm.trim().toLowerCase();
+
+      const filtered = clubs.filter((club) => {
+        const matchesCategory =
+          filterCategory === "All" || club.category === filterCategory;
+
+        const inName = club.name.toLowerCase().includes(term);
+        const inShort = club.shortCode.toLowerCase().includes(term);
+        const inTags = club.tags.some((t) => t.toLowerCase().includes(term));
+
+        const matchesSearch = !term || inName || inShort || inTags;
+
+        return matchesCategory && matchesSearch;
+      });
+
+      if (filtered.length === 0) {
+        clubsGrid.innerHTML =
+          '<p style="color:#9ca3af;font-size:0.9rem;">No clubs found. Try another keyword or category.</p>';
+        return;
+      }
+
+      filtered.forEach((club) => {
+        const card = document.createElement("article");
+        card.className = "club-card";
+        card.dataset.category = club.category;
+        card.innerHTML = `
+          <div class="club-category">${club.category}</div>
+          <div class="club-name">${club.name}</div>
+          <div class="club-description">${club.description}</div>
+          <div class="club-tags">
+            ${club.tags
+              .map((tag) => `<span class="tag">${tag}</span>`)
+              .join("")}
+          </div>
+          <div class="club-footer">
+            <span class="club-foot-pill">${club.shortCode}</span>
+            <span>Click for more →</span>
+          </div>
+        `;
+
+        card.addEventListener("click", () => openModal(club));
+        clubsGrid.appendChild(card);
+      });
+    }
+
+    // Initial render
+    renderClubs();
+
+    // Filter buttons
+    filterButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        filterButtons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const filter = btn.getAttribute("data-filter");
+        renderClubs(filter, searchInput.value);
+      });
+    });
+
+    // Search
+    searchInput.addEventListener("input", (e) => {
+      const activeBtn = document.querySelector(".filter-btn.active");
+      const currentFilter = activeBtn.getAttribute("data-filter");
+      renderClubs(currentFilter, e.target.value);
+    });
+
+    // ==== MODAL LOGIC =======================================
+    const modalBackdrop = document.getElementById("modalBackdrop");
+    const modalClose = document.getElementById("modalClose");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalCategory = document.getElementById("modalCategory");
+    const modalDescription = document.getElementById("modalDescription");
+    const modalTags = document.getElementById("modalTags");
+    const modalExtra = document.getElementById("modalExtra");
+
+    function openModal(club) {
+      modalTitle.textContent = club.name;
+      modalCategory.textContent = `${club.category} Club`;
+      modalDescription.textContent = club.description;
+      modalTags.innerHTML = club.tags
+        .map((t) => `<span class="tag">${t}</span>`)
+        .join("");
+      modalExtra.textContent =
+        club.extra ||
+        "This club provides multiple opportunities to learn, participate and grow.";
+
+      modalBackdrop.style.display = "flex";
+    }
+
+    function closeModal() {
+      modalBackdrop.style.display = "none";
+    }
+
+    modalClose.addEventListener("click", closeModal);
+    modalBackdrop.addEventListener("click", (e) => {
+      if (e.target === modalBackdrop) closeModal();
+    });
+
+    // Escape key close
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeModal();
+    });
+
+    // ==== SCROLL REVEAL ====================================
+    const sections = document.querySelectorAll("section");
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.2 }
+    );
+
+    sections.forEach((sec) => observer.observe(sec));
+  </script>
+</body>
+</html>
